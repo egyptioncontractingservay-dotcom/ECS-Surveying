@@ -1,0 +1,364 @@
+/* ============================================
+   Course Enrollment Modal Styles
+   ============================================ */
+
+.enrollment-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.enrollment-modal .modal-content {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border: 1px solid rgba(6, 182, 212, 0.3);
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 600px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 25px 50px -12px rgba(6, 182, 212, 0.25);
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.enrollment-modal .modal-close {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: #ef4444;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1.2rem;
+}
+
+.enrollment-modal .modal-close:hover {
+    background: rgba(239, 68, 68, 0.2);
+    transform: rotate(90deg);
+}
+
+.enrollment-modal h2 {
+    color: #fff;
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+    text-align: center;
+    font-weight: 700;
+}
+
+.enrollment-modal .form-group {
+    margin-bottom: 25px;
+}
+
+.enrollment-modal .form-group label {
+    display: block;
+    color: #94a3b8;
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.enrollment-modal .form-group label i {
+    margin-left: 8px;
+    color: var(--cyan);
+}
+
+.enrollment-modal .form-group input,
+.enrollment-modal .form-group textarea {
+    width: 100%;
+    padding: 15px;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 10px;
+    color: #fff;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    font-family: 'Cairo', sans-serif;
+}
+
+.enrollment-modal .form-group input:focus,
+.enrollment-modal .form-group textarea:focus {
+    outline: none;
+    border-color: var(--cyan);
+    background: rgba(15, 23, 42, 0.8);
+    box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1);
+}
+
+.enrollment-modal .form-group input::placeholder,
+.enrollment-modal .form-group textarea::placeholder {
+    color: #64748b;
+}
+
+.enrollment-modal .form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.enrollment-modal .form-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.enrollment-modal .btn-submit,
+.enrollment-modal .btn-cancel {
+    flex: 1;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: 'Cairo', sans-serif;
+}
+
+.enrollment-modal .btn-submit {
+    background: linear-gradient(135deg, var(--cyan) 0%, #0891b2 100%);
+    color: #000;
+}
+
+.enrollment-modal .btn-submit:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -5px rgba(6, 182, 212, 0.5);
+}
+
+.enrollment-modal .btn-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.enrollment-modal .btn-cancel {
+    background: rgba(148, 163, 184, 0.1);
+    color: #94a3b8;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+.enrollment-modal .btn-cancel:hover {
+    background: rgba(148, 163, 184, 0.2);
+}
+
+/* Success Message */
+.enrollment-modal .success-message {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.enrollment-modal .success-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 25px;
+    animation: scaleIn 0.5s ease;
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+.enrollment-modal .success-icon i {
+    font-size: 2.5rem;
+    color: #fff;
+}
+
+.enrollment-modal .success-message h3 {
+    color: #10b981;
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+}
+
+.enrollment-modal .success-message p {
+    color: #94a3b8;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+/* Custom Notification */
+.custom-notification {
+    position: fixed;
+    top: -100px;
+    right: 20px;
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border: 1px solid rgba(6, 182, 212, 0.3);
+    border-radius: 10px;
+    padding: 20px 25px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+    z-index: 10000;
+    min-width: 300px;
+    max-width: 400px;
+    transition: all 0.3s ease;
+}
+
+.custom-notification.show {
+    top: 20px;
+}
+
+.custom-notification.success {
+    border-color: rgba(16, 185, 129, 0.5);
+}
+
+.custom-notification.error {
+    border-color: rgba(239, 68, 68, 0.5);
+}
+
+.custom-notification .notification-content {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.custom-notification .notification-content i {
+    font-size: 1.5rem;
+}
+
+.custom-notification.success i {
+    color: #10b981;
+}
+
+.custom-notification.error i {
+    color: #ef4444;
+}
+
+.custom-notification .notification-content span {
+    color: #fff;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+/* Mobile Responsive */
+@media screen and (max-width: 768px) {
+    .enrollment-modal .modal-content {
+        padding: 30px 20px;
+        border-radius: 15px;
+        max-height: 85vh;
+    }
+    
+    .enrollment-modal h2 {
+        font-size: 1.4rem;
+        margin-bottom: 25px;
+    }
+    
+    .enrollment-modal .form-group {
+        margin-bottom: 20px;
+    }
+    
+    .enrollment-modal .form-group input,
+    .enrollment-modal .form-group textarea {
+        padding: 12px;
+        font-size: 0.95rem;
+    }
+    
+    .enrollment-modal .form-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .enrollment-modal .btn-submit,
+    .enrollment-modal .btn-cancel {
+        width: 100%;
+        padding: 12px;
+    }
+    
+    .enrollment-modal .success-message {
+        padding: 30px 15px;
+    }
+    
+    .enrollment-modal .success-icon {
+        width: 70px;
+        height: 70px;
+    }
+    
+    .enrollment-modal .success-icon i {
+        font-size: 2rem;
+    }
+    
+    .enrollment-modal .success-message h3 {
+        font-size: 1.5rem;
+    }
+    
+    .enrollment-modal .success-message p {
+        font-size: 0.9rem;
+    }
+    
+    .custom-notification {
+        right: 10px;
+        left: 10px;
+        min-width: auto;
+    }
+    
+    .custom-notification.show {
+        top: 10px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .enrollment-modal {
+        padding: 10px;
+    }
+    
+    .enrollment-modal .modal-content {
+        padding: 25px 15px;
+    }
+    
+    .enrollment-modal h2 {
+        font-size: 1.2rem;
+    }
+    
+    .enrollment-modal .modal-close {
+        width: 35px;
+        height: 35px;
+        top: 15px;
+        left: 15px;
+    }
+}
